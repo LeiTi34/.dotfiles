@@ -18,6 +18,7 @@
         headsetcontrol
         hyprmoncfg
         openvpn
+        fortisslvpn
         fonts-extra
         xdg-user-dirs
         thunderbird
