@@ -86,7 +86,7 @@ file holds the rules for making changes.
   `nix run '.#write-flake'` and `nix flake lock` (or
   `nix flake update <input>` for just that input). Full updates
   (`nix flake update`) are a commit of their own.
-- The system's nixpkgs is `nixos-26.05`; Home Manager and most app inputs
+- The system's nixpkgs is `nixos-26.11`; Home Manager and most app inputs
   follow `nixpkgs-unstable`. Never change `system.stateVersion`.
 - The flake only sees files jj tracks: run a jj command (e.g. `jj st`) after
   adding files, before evaluating.

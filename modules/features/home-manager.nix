@@ -49,7 +49,7 @@ in
       ];
 
       # Home Manager gets its `pkgs` from nixpkgs-unstable (see `pkgsPath`
-      # above) but would otherwise inherit `lib` from the 26.05 system
+      # above) but would otherwise inherit `lib` from the 26.11 system
       # evaluation. `modules/services-modular` imports
       # `${pkgs.path}/lib/services/lib.nix` and passes the ambient `lib` into
       # it, so the two must come from the same nixpkgs.

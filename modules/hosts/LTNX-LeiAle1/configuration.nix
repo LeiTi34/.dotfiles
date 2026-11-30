@@ -14,8 +14,6 @@
         # Measured Boot (feature measured-boot) allows at most 4 generations.
         lanzaboote.configurationLimit = 4;
 
-        initrd.systemd.enable = true;
-
         blacklistedKernelModules = [ "pcspkr" ];
 
         resumeDevice = lib.mkIf hibernation "/dev/mapper/cryptroot";
