@@ -8,6 +8,7 @@
         profile-default
         profile-development
         profile-work
+        profile-strobl
         azure-functions
         laptop
         secure-boot
@@ -18,7 +19,6 @@
         headsetcontrol
         hyprmoncfg
         openvpn
-        fortisslvpn
         fonts-extra
         xdg-user-dirs
         thunderbird
