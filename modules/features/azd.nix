@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  version = "1.39.1";
+  version = "1.40.0";
 in
 {
   # azd (Azure Developer CLI) is not in nixpkgs; this wraps the release binary.
@@ -13,7 +13,7 @@ in
 
         src = pkgs.fetchurl {
           url = "https://github.com/Azure/azure-dev/releases/download/azure-dev-cli_${version}/azd-linux-amd64.tar.gz";
-          hash = "sha256-OThBVK+v8SyGFWdTENPLR32PIpM/CGwIMdpsH+J3ms8=";
+          hash = "sha256-uw/ArCUr61X41vOopi5FygurZveCyQxnMRo8VklpTvc=";
         };
         sourceRoot = ".";
 
