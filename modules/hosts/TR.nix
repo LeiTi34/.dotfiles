@@ -12,7 +12,7 @@
         bluetooth
         headsetcontrol
         openrgb
-        vpn
+        openvpn
       ];
     };
   };

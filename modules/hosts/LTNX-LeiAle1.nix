@@ -17,7 +17,7 @@
         android
         headsetcontrol
         hyprmoncfg
-        vpn
+        openvpn
         fonts-extra
         xdg-user-dirs
         thunderbird
