@@ -21,24 +21,6 @@
         };
       };
 
-      # Anthropic gates model access on the Claude Code version the Anthropic auth
-      # plugin reports, and that gate moves on Anthropic's schedule rather than the
-      # plugin's release schedule: claude-opus-5-5 rejects anything below 2.1.280,
-      # while older plugin releases (still in OpenCode's npm cache) report 2.1.258.
-      claudeCodeVersion = "2.1.280";
-
-      # The variable is read once when the plugin loads, so it has to be on the
-      # process rather than in the shell profile the desktop app never sources.
-      # --set-default leaves it overridable per invocation. A binary wrapper,
-      # because the desktop build rejects a CLI that isn't a native executable.
-      wrapClaudeCodeVersion = binary: old: {
-        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeBinaryWrapper ];
-        postFixup = (old.postFixup or "") + ''
-          wrapProgram $out/bin/${binary} \
-            --set-default ANTHROPIC_CLAUDE_CODE_VERSION ${claudeCodeVersion}
-        '';
-      };
-
       cli = opencode.overrideAttrs (old: {
         # The channel name decides where the daemon registers. Upstream's nix build
         # says "prod", which parks it in service-prod.json while the desktop app
@@ -59,8 +41,7 @@
             $out/share/fish/vendor_completions.d/opencode2.fish \
             $out/share/zsh/site-functions/_opencode2
         '';
-      }
-      // wrapClaudeCodeVersion "opencode" old);
+      });
 
       desktop = (upstream.opencode-desktop.override { opencode = cli; }).overrideAttrs (old: {
         # The app inherits the CLI's env. Its channel name picks the application id,
@@ -76,8 +57,7 @@
             ln -s "$OPENCODE_CLI_DIST" ../cli/dist
             bun run build
           '' ] old.buildPhase;
-      }
-      // wrapClaudeCodeVersion "opencode-desktop" old);
+      });
     in
     {
       home.packages = [
