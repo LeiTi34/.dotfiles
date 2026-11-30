@@ -16,7 +16,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
 
       # The Corsair Slipstream receiver is a full-speed USB device. With its
       # 24-bit altsettings, playback and capture together exceed the
