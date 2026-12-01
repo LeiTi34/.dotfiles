@@ -179,6 +179,18 @@ hl.window_rule({
     no_focus = true,
 })
 
+-- Little Zen asks to be maximized on open, which fills the screen
+hl.window_rule({
+    name  = "little_zen",
+    match = {
+        class = "^(zen-beta)$",
+        title = "^(Little Zen)$",
+    },
+    float = true,
+    center = true,
+    suppress_event = "maximize fullscreen",
+})
+
 --# No Gaps for single window on workspace
 
 
@@ -226,6 +238,8 @@ hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "q", hl.dsp.exit())
 hl.bind(mainMod .. " + " .. "t", hl.dsp.window.float())
 hl.bind(mainMod .. " + " .. "p", hl.dsp.exec_cmd("bemenu-run"))
 hl.bind(mainMod .. " + " .. "return", hl.dsp.exec_cmd("alacritty"))
+-- Zen only registers its Little Zen shortcut (Alt+L) system-wide on macOS/Windows
+hl.bind(mainMod .. " + " .. "l", hl.dsp.send_shortcut({ mods = "ALT", key = "l", window = "class:^(zen-beta)$" }))
 hl.bind(mainMod .. " + " .. "b", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + " .. "j", hl.dsp.layout("cyclenext"))
 hl.bind(mainMod .. " + " .. "k", hl.dsp.layout("cycleprev"))
