@@ -22,18 +22,34 @@ Create the connection once per machine, in nm-applet (VPN → Multi-protocol
 VPN client (openconnect), protocol "Fortinet SSL VPN") or with nmcli:
 
 ```sh
-nmcli connection add type vpn vpn-type openconnect con-name <name> \
-  connection.permissions "user:$USER" \
-  vpn.data 'protocol=fortinet,gateway=<host>[:<port>]'
+sudo nmcli connection add type vpn vpn-type openconnect con-name <name> \
+  vpn.data 'protocol=fortinet,gateway=<host>[:<port>],cookie-flags=1,gateway-flags=1,gwcert-flags=1,resolve-flags=1,lasthost-flags=1,autoconnect-flags=1,certsigs-flags=1,xmlconfig-flags=1'
 ```
 
-The connection has to belong to the user (`connection.permissions`). The auth
-dialog logs in itself and hands NetworkManager only the session cookie; for a
-system-wide connection NetworkManager accepts that only from a user allowed to
-modify system connections (polkit `settings.modify.system`, admin auth), and
-drops it otherwise ("final secrets request failed to provide sufficient
-secrets", nmcli: "No valid secrets"). An existing connection is fixed with
-`sudo nmcli connection modify <name> connection.permissions user:<user>`.
+The `*-flags=1` mark the secrets as agent-owned, and they are required. The
+auth dialog logs in itself and hands NetworkManager the session cookie,
+gateway and certificate as secrets. For a system-wide connection,
+NetworkManager accepts system-owned secrets from an agent only if the user
+may modify system connections (polkit `settings.modify.system`, admin auth).
+The dialog also returns keys that can't be flagged (`form:*`,
+`certificate:*`), so NetworkManager then keeps only the agent-owned secrets
+and drops the rest, `*-flags=2` (not saved) included. Without flag 1 the
+connection fails with "final secrets request failed to provide sufficient
+secrets" (nmcli: "No valid secrets").
+
+A private connection (`connection.permissions user:<user>`) avoids the admin
+check, but NetworkManager 1.58 only starts private VPN connections if the
+plugin declares `supports-safe-private-file-access` (CVE-2025-9615).
+NetworkManager-openconnect 1.2.10 doesn't, so they fail with "The
+'openconnect' plugin doesn't support private connections". A connection that
+already stored secrets in `[vpn-secrets]` of
+`/etc/NetworkManager/system-connections/<name>.nmconnection` needs that
+section deleted (`sudo nmcli connection reload` after), since stored system
+secrets trigger the admin check too.
+
+Over SSH, NetworkManager refuses with "Not authorized to control networking"
+(network control needs admin auth for inactive or remote sessions); use the
+openconnect CLI below there.
 
 Connect from nm-applet or the DMS widget: the openconnect auth dialog asks for
 user, password and OTP, and asks once to accept the gateway's certificate if

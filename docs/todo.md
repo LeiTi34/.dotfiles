@@ -36,6 +36,15 @@ The `netbird` feature and OpenCode's `9router` provider are in place
   handshake; NetBird's start with ICE/STUN, and its relay runs on 443.
 - Hosts: [ ] LTNX-LeiAle1, [ ] PCNX-LeiAle1, [ ] TR, [ ] X1C6 (Arch)
 
+## Fortinet VPN as a private connection
+
+NetworkManager-openconnect (1.2.10) doesn't declare
+`supports-safe-private-file-access`, so the Fortinet connection has to be
+system-wide with agent-owned secrets ([vpn.md](vpn.md#fortinet-ssl-vpn-forticlient)).
+Once a release in nixpkgs declares it, switch the connection to
+`connection.permissions user:alex` without the `*-flags=1` and update
+[vpn.md](vpn.md).
+
 ## TR first-boot checks
 
 TR was reinstalled from Arch as NixOS with `/home` kept. Still to check at
