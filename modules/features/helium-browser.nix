@@ -13,13 +13,17 @@
       home.packages = [
         # Chromium only honours the last --enable-features; the upstream wrapper
         # already passes WaylandWindowDecorations, so it is repeated here.
+        # The bundled Vulkan loader only searches XDG_DATA_DIRS and /usr/share
+        # for drivers; without /run/opengl-driver/share it finds only
+        # SwiftShader, and WebGPU runs in software.
         (pkgs.symlinkJoin {
           name = "helium-${helium.version}";
           paths = [ helium ];
           nativeBuildInputs = [ pkgs.makeWrapper ];
           postBuild = ''
             wrapProgram $out/bin/helium \
-              --add-flags "--enable-features=WaylandWindowDecorations,AcceleratedVideoEncoder"
+              --suffix XDG_DATA_DIRS : /run/opengl-driver/share \
+              --add-flags "--enable-features=WaylandWindowDecorations,AcceleratedVideoEncoder,Vulkan,DefaultANGLEVulkan"
           '';
         })
       ];
