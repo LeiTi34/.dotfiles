@@ -57,6 +57,7 @@ docs/                   # documentation
 | [docs/power.md](docs/power.md) | laptop sleep policy: lid, dock, low battery, hibernate |
 | [docs/netbird.md](docs/netbird.md) | NetBird client: login, home LAN and DNS, AI gateway key |
 | [docs/vpn.md](docs/vpn.md) | NetworkManager VPN plugins: OpenVPN, Fortinet SSL-VPN |
+| [docs/ssh.md](docs/ssh.md) | SSH between the hosts: per-host keys in the vault |
 | [docs/configs-migration.md](docs/configs-migration.md) | migrating a machine to the `configs/` layout |
 | [docs/todo.md](docs/todo.md) | open tasks |
 | [docs/attic/](docs/attic/) | configs from Arch that aren't ported (yet) |
