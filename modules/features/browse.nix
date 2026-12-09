@@ -1,7 +1,7 @@
 { config, lib, ... }:
 let
-  version = "0.1.5";
-  hash = "sha256-i6c/FjIqQlRMrTqXSQv9FJV7l7EItY9DkT5soIijzdc=";
+  version = "0.3.1";
+  hash = "sha256-s/aVens6jTyy58Bin5o0qWXHmqDTHvT5j87HB3wtGSU=";
 in
 {
   # OpenCode Browse: agents drive the real browser (helium) through a local relay
