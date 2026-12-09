@@ -1,7 +1,7 @@
 { config, ... }:
 {
   flake.homeModules.datagrip = { pkgs, ... }: {
-    home.packages = [ pkgs.jetbrains.datagrip ];
+    home.packages = [ pkgs.datagrip ];
   };
 
   flake.modules.nixos.datagrip = {
