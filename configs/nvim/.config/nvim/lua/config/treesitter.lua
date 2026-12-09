@@ -46,7 +46,7 @@ if not ok then return end
 local ensureInstalled = {
   "c", "lua", "rust", "c", "cpp", "python", "java", "javascript", "typescript", "latex", "make", "nix",
   "php", "query", "r", "scss", "yaml", "json", "html", "css",
-  "toml", "vue", "svelte", "ql", "bibtex", "bash", "cmake", "vim", "verilog", "comment",
+  "toml", "vue", "svelte", "ql", "bibtex", "bash", "cmake", "vim", "systemverilog", "comment",
   "markdown", "markdown_inline"
 }
 
