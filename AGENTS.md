@@ -85,7 +85,9 @@ file holds the rules for making changes.
   (`flake-file.inputs.<name>`), core inputs to `modules/flake-file.nix`. Then
   `nix run '.#write-flake'` and `nix flake lock` (or
   `nix flake update <input>` for just that input). Full updates
-  (`nix flake update`) are a commit of their own.
+  (`nix flake update`) are a commit of their own. Updates of inputs and
+  hand-pinned packages follow the `update` skill
+  (`.opencode/skills/update/SKILL.md`).
 - The system's nixpkgs is `nixos-26.11`; Home Manager and most app inputs
   follow `nixpkgs-unstable`. Never change `system.stateVersion`.
 - The flake only sees files jj tracks: run a jj command (e.g. `jj st`) after

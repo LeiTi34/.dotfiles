@@ -41,7 +41,9 @@ docs/                   # documentation
   a profile in `modules/profiles/`.
 - Change flake inputs: edit `flake-file.inputs` (in the feature or
   `modules/flake-file.nix`), then `nix run '.#write-flake'` and
-  `nix flake lock`. Update everything: `nix flake update`.
+  `nix flake lock`. Update everything: `nix flake update`; the inputs and
+  packages pinned in the code are listed in the
+  [update skill](.opencode/skills/update/SKILL.md).
 - Validate: `nix flake check --no-build`.
 - Arch machine: `./arch` stows the folders in `$STOW_FOLDERS`.
 - Machine still linked to the old `<app>/` paths: [configs-migration](docs/configs-migration.md).
