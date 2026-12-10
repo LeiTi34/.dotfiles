@@ -9,6 +9,7 @@
         profile-development
         profile-work
         profile-strobl
+        profile-polo
         azure-functions
         laptop
         secure-boot
