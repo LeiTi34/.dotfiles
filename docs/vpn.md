@@ -107,7 +107,10 @@ Logs: `journalctl -u NetworkManager` (plugin) and `journalctl -u ipsec`
 (pluto); state with `sudo ipsec status` and `sudo ipsec trafficstatus`.
 `global ikev1-policy=drop` means the policy is missing, `_stackmanager` in
 an error means `ipsec.service` isn't running, `NO_PROPOSAL_CHOSEN` means the
-algorithms or DH group don't match.
+algorithms or DH group don't match, `received Hash Payload does not match
+computed value` means a wrong PSK. "Invalid character in password." (in the
+NetworkManager log) means the PSK contains `"` or a newline; a pasted secret
+often ends in one, and `nmcli --ask` stores it as is.
 
 ## DNS and routes
 
