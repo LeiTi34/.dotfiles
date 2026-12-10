@@ -238,6 +238,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-mesa": {
+      "locked": {
+        "lastModified": 1794297736,
+        "narHash": "sha256-/L4IZZ1xH9eoi7eza6RsnTySWE3m07I6E+fF/7yXRhY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "275fb5a7b1901b729b313b41a619eb39d821ee38",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "275fb5a7b1901b729b313b41a619eb39d821ee38",
+        "type": "github"
+      }
+    },
     "nixpkgs-unstable": {
       "locked": {
         "lastModified": 1796541329,
@@ -308,6 +324,7 @@
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-mesa": "nixpkgs-mesa",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "opencode": "opencode",
         "smartbulb": "smartbulb",

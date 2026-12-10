@@ -184,6 +184,18 @@ needs them.
 for the manual LUKS enrollment (TPM2 + PIN), but that step isn't documented
 there yet.
 
+## Mesa 26.2 pin on TR
+
+Mesa 26.3.1's ACO (the RADV shader compiler) miscompiles a game's compute
+shaders: valid SPIR-V in, a native segfault out, crashing with `0xc0000005`
+in `vkCreateComputePipelines` (exit code 3) after 1–2.5 minutes. Mesa's
+validator prints hundreds of `ACO ERROR`s (register-class and SSA-dominance
+violations on `buffer_atomic_add`). `modules/hosts/TR/mesa.nix` keeps TR's
+driver set (`hardware.graphics.package`, `package32`) on mesa 26.2.6 from
+the `nixpkgs-mesa` input. Once nixos-26.11 has a mesa with the fix, test
+the game with it, then delete the file and the input (`nix run
+'.#write-flake'`, `nix flake lock`).
+
 ## lanzaboote fwupd integration
 
 lanzaboote's `fwupd-efi` unit sets `FWUPD_EFIAPPDIR`, which fwupd 2.x
