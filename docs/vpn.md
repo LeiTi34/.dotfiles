@@ -9,6 +9,7 @@ repo.
 |---|---|---|
 | `openvpn` | NetworkManager-openvpn | LTNX-LeiAle1, TR |
 | `fortisslvpn` | NetworkManager-openconnect (Fortinet SSL-VPN), openfortivpn CLI | LTNX-LeiAle1 (`profile-strobl`) |
+| `ipsec` | NetworkManager-libreswan (IPsec, e.g. FortiGate dial-up), libreswan's pluto | LTNX-LeiAle1 (`profile-polo`) |
 
 WireGuard is built into NetworkManager and needs no plugin.
 
@@ -64,6 +65,49 @@ shows no error, the server only asks for it again.
 Logins through a browser (SAML/SSO) that the dialog can't handle go through
 the CLI instead, outside NetworkManager:
 `sudo openfortivpn <host>:<port> --saml-login`, then open the printed URL.
+
+## IPsec (FortiClient "IPsec VPN")
+
+FortiClient profiles of type "IPsec VPN" (IKE, pre-shared key, XAuth) are not
+SSL-VPN: openconnect gets a 404 on `/remote/login`. The `ipsec` feature runs
+them through NetworkManager-libreswan:
+
+- `services.libreswan` runs pluto (`ipsec.service`) from boot. The plugin
+  only reuses a running pluto; it can't start one itself, because nixpkgs
+  points it to `libexec/{_stackmanager,pluto}`, which libreswan 5.4 doesn't
+  have.
+- `ikev1-policy=accept`: libreswan 5 drops IKEv1 by default, FortiGate
+  dial-up uses it. The plugin only sends `conn` sections, so the policy goes
+  into the global `config setup`.
+- The plugin declares `supports-safe-private-file-access`, so the connection
+  can belong to the user and is created without sudo.
+
+A FortiGate profile with IKEv1, aggressive mode, Mode Config, PSK + XAuth,
+phase 1 AES256/SHA256 DH 5 and phase 2 AES256/SHA256 or AES128/SHA1 with
+PFS DH 5:
+
+```sh
+nmcli connection add type vpn vpn-type libreswan con-name <name> \
+  connection.permissions "user:$USER" connection.autoconnect no \
+  vpn.data 'right=<gateway>, ikev2=never, leftid=%any, leftusername=<user>, ike=aes256-sha2_256;modp1536, esp=aes256-sha2_256;modp1536\,aes128-sha1;modp1536, ikelifetime=86400s, salifetime=43200s, dpddelay=20s, dpdtimeout=120s, pskinputmodes=save, pskvalue-flags=0, xauthpasswordinputmodes=save, xauthpassword-flags=0'
+nmcli --ask connection up <name>   # asks for PSK and XAuth password, saves them
+```
+
+- Aggressive mode is only on when `leftid` is set; `%any` sends the local IP
+  as ID, close to FortiClient's empty Local ID.
+- `ike=` needs exactly one DH group in aggressive mode. In `esp=`, either all
+  proposals name a group (PFS) or none; inside `vpn.data` the comma between
+  them is escaped (`\,`).
+- Without `rightsubnet`/`rightsubnets` the connection tunnels everything:
+  libreswan ignores the FortiGate's split-include networks unless
+  `cisco-split=yes`, which the plugin can't set. For a split tunnel list the
+  networks: `rightsubnets=<net>/<len>\,<net>/<len>`.
+
+Logs: `journalctl -u NetworkManager` (plugin) and `journalctl -u ipsec`
+(pluto); state with `sudo ipsec status` and `sudo ipsec trafficstatus`.
+`global ikev1-policy=drop` means the policy is missing, `_stackmanager` in
+an error means `ipsec.service` isn't running, `NO_PROPOSAL_CHOSEN` means the
+algorithms or DH group don't match.
 
 ## DNS and routes
 

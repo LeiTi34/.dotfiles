@@ -22,7 +22,7 @@ modules/                # flake-parts modules, all imported via import-tree
   features/<name>.nix   # one program or topic: flake.modules.nixos.<name>
                         # (+ flake.homeModules.<name> for the Home Manager part)
   profiles/<name>.nix   # a set of features: flake.modules.nixos.profile-<name>
-                        # (default, development, gaming, work, strobl)
+                        # (default, development, gaming, work, strobl, polo)
   users/alex.nix        # the primary user and the Home Manager config shared
                         # by all hosts (profiles.primaryUser)
   hosts/<host>.nix      # host = profiles + its own features
@@ -56,7 +56,7 @@ docs/                   # documentation
 | [docs/secure-boot.md](docs/secure-boot.md) | Secure Boot with lanzaboote and sbctl, fwupd under Secure Boot |
 | [docs/power.md](docs/power.md) | laptop sleep policy: lid, dock, low battery, hibernate |
 | [docs/netbird.md](docs/netbird.md) | NetBird client: login, home LAN and DNS, AI gateway key |
-| [docs/vpn.md](docs/vpn.md) | NetworkManager VPN plugins: OpenVPN, Fortinet SSL-VPN |
+| [docs/vpn.md](docs/vpn.md) | NetworkManager VPN plugins: OpenVPN, Fortinet SSL-VPN, IPsec |
 | [docs/ssh.md](docs/ssh.md) | SSH between the hosts: per-host keys in the vault |
 | [docs/opencode.md](docs/opencode.md) | OpenCode: private providers and their API keys |
 | [docs/configs-migration.md](docs/configs-migration.md) | migrating a machine to the `configs/` layout |
