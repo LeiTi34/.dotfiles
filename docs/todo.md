@@ -196,6 +196,16 @@ the `nixpkgs-mesa` input. Once nixos-26.11 has a mesa with the fix, test
 the game with it, then delete the file and the input (`nix run
 '.#write-flake'`, `nix flake lock`).
 
+## VA-API video encoding in Helium (LTNX-LeiAle1)
+
+With `AcceleratedVideoEncoder`, the camera stream Helium sends in Teams
+calls shows a green bar at the bottom for the other participants (the
+local preview is fine): the hardware encoder pads the frame to 16-pixel
+blocks and the receivers show the padding. `modules/features/helium-browser.nix`
+leaves the feature out. After Mesa or Helium updates, re-add it, check
+`encoderImplementation` in `chrome://webrtc-internals` and have someone in a
+call look at the picture.
+
 ## lanzaboote fwupd integration
 
 lanzaboote's `fwupd-efi` unit sets `FWUPD_EFIAPPDIR`, which fwupd 2.x
