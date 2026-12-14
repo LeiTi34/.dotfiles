@@ -16,6 +16,10 @@
         # The bundled Vulkan loader only searches XDG_DATA_DIRS and /usr/share
         # for drivers; without /run/opengl-driver/share it finds only
         # SwiftShader, and WebGPU runs in software.
+        # AcceleratedVideoEncoder (VA-API encoding) is left out: on the Arc
+        # 140V (xe) the encoded WebRTC stream lacks the crop to the visible
+        # size, and receivers see a green bar under the camera image
+        # (docs/todo.md).
         (pkgs.symlinkJoin {
           name = "helium-${helium.version}";
           paths = [ helium ];
@@ -23,7 +27,7 @@
           postBuild = ''
             wrapProgram $out/bin/helium \
               --suffix XDG_DATA_DIRS : /run/opengl-driver/share \
-              --add-flags "--enable-features=WaylandWindowDecorations,AcceleratedVideoEncoder,Vulkan,DefaultANGLEVulkan"
+              --add-flags "--enable-features=WaylandWindowDecorations,Vulkan,DefaultANGLEVulkan"
           '';
         })
       ];
