@@ -7,6 +7,7 @@
       systemd-boot.enable = true;
       # The ESP is 1 GiB.
       systemd-boot.configurationLimit = 10;
+      systemd-boot.memtest86.enable = true;
       efi.canTouchEfiVariables = true;
     };
 
