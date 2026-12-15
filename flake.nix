@@ -39,6 +39,10 @@
       url = "github:anomalyco/opencode/v2.5.0";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    rusty-teams = {
+      url = "github:danieldaeschle/rusty-teams";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     smartbulb = {
       url = "git+ssh://git@git.agrarforschung.at/andreas.mattes/smart-bulb.git";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

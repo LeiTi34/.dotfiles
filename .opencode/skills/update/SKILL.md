@@ -24,7 +24,7 @@ in `modules/flake-file.nix`. `flake.nix` is generated from them.
 | `nixpkgs-unstable` | branch `nixos-unstable` (Home Manager, apps) | `modules/flake-file.nix` |
 | `home-manager`, `flake-parts`, `flake-file`, `import-tree` | default branch | `modules/flake-file.nix` |
 | `dank-material-shell` | branch `stable` | `modules/features/dms.nix` |
-| `zen-browser`, `helium-browser`, `herdr` | default branch | `modules/features/<name>.nix` |
+| `zen-browser`, `helium-browser`, `herdr`, `rusty-teams` | default branch | `modules/features/<name>.nix` |
 | `smartbulb` | default branch, private SSH repo | `modules/features/smart-bulb.nix` |
 | `lanzaboote` | **release tag** | `modules/features/secure-boot.nix` |
 | `opencode` | **release tag** | `modules/features/opencode.nix` |

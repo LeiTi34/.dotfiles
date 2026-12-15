@@ -24,6 +24,7 @@
       pcmanfm
       zathura
       nextcloud
+      rusty-teams
 
       zen-browser
       helium-browser
