@@ -36,7 +36,7 @@
     nixpkgs-mesa.url = "github:NixOS/nixpkgs/275fb5a7b1901b729b313b41a619eb39d821ee38";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     opencode = {
-      url = "github:anomalyco/opencode/v2.5.0";
+      url = "github:anomalyco/opencode/v2.5.1";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     rusty-teams = {
