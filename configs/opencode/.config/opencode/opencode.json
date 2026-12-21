@@ -72,6 +72,12 @@
             "browse": {
                 "type": "local",
                 "command": ["browse", "mcp"]
+            },
+            "baku": {
+                "type": "local",
+                "command": ["ba", "mcp"],
+                "cwd": "~",
+                "pool": true
             }
         }
     }

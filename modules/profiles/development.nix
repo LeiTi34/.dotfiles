@@ -15,6 +15,7 @@
       herdr
       opencode
       browse
+      baku
 
       gh
       glab

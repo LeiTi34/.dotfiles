@@ -91,6 +91,7 @@ A separate change, `chore(flake): move the system nixpkgs to nixos-YY.MM`:
 |---|---|---|---|
 | azd | `modules/features/azd.nix` | LTNX-LeiAle1 | GitHub release binary (`fetchurl`) |
 | browse | `modules/features/browse.nix` | development profile | npm `@opencode/browse-linux-x64` (`fetchurl`) |
+| baku | `modules/features/baku.nix` | development profile | GitHub release tarball (`fetchurl`) |
 | hyprmoncfg | `modules/features/hyprmoncfg.nix` | LTNX-LeiAle1 | GitHub tag (`fetchFromGitHub` + `vendorHash`) |
 | phosphor-icons | `modules/features/fonts-extra.nix` | LTNX-LeiAle1 | npm `@phosphor-icons/web` (`fetchzip`, version in two places) |
 | opencode node_modules | `modules/features/opencode.nix` | development profile | `hash` in the `node_modules` override |
@@ -100,6 +101,7 @@ Latest versions:
 ```sh
 gh release list -R Azure/azure-dev --exclude-pre-releases -L 30 | grep -m1 azure-dev-cli_
 curl -s https://registry.npmjs.org/@opencode/browse-linux-x64/latest | jq -r .version
+gh release list -R anomalyco/baku --exclude-pre-releases -L 1
 gh release list -R crmne/hyprmoncfg -L 1
 curl -s https://registry.npmjs.org/@phosphor-icons/web/latest | jq -r .version
 ```
