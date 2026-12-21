@@ -55,6 +55,27 @@
         "type": "github"
       }
     },
+    "darkline": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797826656,
+        "narHash": "sha256-D6UhaIAKZRX/uq1fJ/DREaCtUyAfCrrPJOnhFh3CNVU=",
+        "owner": "anomalyco",
+        "repo": "darkline",
+        "rev": "be156f0c90627089b7357d31c599dba8fcf87c0b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "ref": "v1.4.0",
+        "repo": "darkline",
+        "type": "github"
+      }
+    },
     "dux-qt-runtime": {
       "inputs": {
         "nixpkgs": [
@@ -364,6 +385,7 @@
     "root": {
       "inputs": {
         "dank-material-shell": "dank-material-shell",
+        "darkline": "darkline",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "helium-browser": "helium-browser",

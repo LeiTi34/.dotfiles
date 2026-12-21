@@ -23,6 +23,7 @@
       alacritty
       pcmanfm
       zathura
+      darkline
       nextcloud
       rusty-teams
 

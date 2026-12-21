@@ -28,6 +28,7 @@ in `modules/flake-file.nix`. `flake.nix` is generated from them.
 | `smartbulb` | default branch, private SSH repo | `modules/features/smart-bulb.nix` |
 | `lanzaboote` | **release tag** | `modules/features/secure-boot.nix` |
 | `opencode` | **release tag** | `modules/features/opencode.nix` |
+| `darkline` | **release tag** | `modules/features/darkline.nix` |
 
 Branch inputs:
 
@@ -50,7 +51,9 @@ Tag inputs aren't moved by `nix flake update`. To bump one:
 1. Check releases and read the notes:
    `gh release list -R anomalyco/opencode --exclude-pre-releases -L 5`
    (stay on `v2.*`; `cli-rs-*` tags are a different product),
-   `gh release list -R nix-community/lanzaboote -L 3`.
+   `gh release list -R nix-community/lanzaboote -L 3`,
+   `gh release list -R anomalyco/darkline --exclude-pre-releases -L 3`
+   (`ios-beta-*` tags are the iOS app).
 2. Change the tag in the feature's `url`.
 3. `nix run '.#write-flake'`, then `nix flake update <input>`.
 4. opencode: also refresh the node_modules hash (section 2).

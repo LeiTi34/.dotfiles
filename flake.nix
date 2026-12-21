@@ -10,6 +10,10 @@
       url = "github:AvengeMedia/DankMaterialShell/stable";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    darkline = {
+      url = "github:anomalyco/darkline/v1.4.0";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     flake-file.url = "github:denful/flake-file";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
