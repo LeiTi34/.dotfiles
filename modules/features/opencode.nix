@@ -1,7 +1,7 @@
 { config, inputs, lib, ... }:
 {
   flake-file.inputs.opencode = {
-    url = lib.mkDefault "github:anomalyco/opencode/v2.5.1";
+    url = lib.mkDefault "github:anomalyco/opencode/v2.6.6";
     # The input's own nixpkgs has bun 1.4.2; opencode needs ^1.4.4, otherwise the
     # compiled CLI fails at start ("Export named 'extension' not found in
     # module 'ws'").
@@ -17,14 +17,14 @@
       # depends on the bun version, so it changes with nixpkgs-unstable.
       opencode = upstream.opencode.override {
         node_modules = upstream.opencode.node_modules.override {
-          hash = "sha256-DnYqeOBQPbAoC2X6xAHTzvKLSrX3ns3y6Asi9fpJAu8=";
+          hash = "sha256-sEpEq1jjM71fbwWG5+zAj7if8V97k7hrPAZiTOAGBcA=";
         };
       };
 
       cli = opencode.overrideAttrs (old: {
         # The channel name decides where the daemon registers. Upstream's nix build
-        # says "prod", which parks it in service-prod.json while the desktop app
-        # waits on service.json and times out. Released CLIs resolve "latest".
+        # says "prod" (service-prod.json); released CLIs resolve "latest"
+        # (service.json), where the existing service config lives.
         env = old.env // {
           OPENCODE_CHANNEL = "latest";
         };
@@ -43,20 +43,30 @@
         '';
       });
 
-      desktop = (upstream.opencode-desktop.override { opencode = cli; }).overrideAttrs (old: {
-        # The app inherits the CLI's env. Its channel name picks the application id,
-        # and with it the user data directory, updater and telemetry gates.
-        env = old.env // {
-          OPENCODE_CHANNEL = "prod";
+      # Same lag in nix/hashes.json for the desktop's Cargo git dependencies.
+      desktopHashes = lib.recursiveUpdate
+        (lib.importJSON "${inputs.opencode}/nix/hashes.json").desktop
+        {
+          cargoGit."https://github.com/anomalyco/rune#be9106a4ece0e1b6c0dcfface706f5f8272f8732" =
+            "sha256-1910Zrc6xcPbNe8SadENjexA6NdXeo3gdGVJWoLD9oo=";
         };
-        # nix/desktop.nix stages the CLI in $OPENCODE_CLI_DIST, but the desktop's
-        # script/build.ts only looks in packages/cli/dist.
-        buildPhase =
-          assert lib.hasInfix "bun run build\n" old.buildPhase;
-          lib.replaceStrings [ "bun run build\n" ] [ ''
-            ln -s "$OPENCODE_CLI_DIST" ../cli/dist
-            bun run build
-          '' ] old.buildPhase;
+
+      desktop = (upstream.opencode-desktop.override {
+        opencode = cli;
+        inherit desktopHashes;
+      }).overrideAttrs (old: {
+        # Find the service where the CLI above registers it; upstream's nix build
+        # points the app at service-prod.json.
+        env = old.env // {
+          OPENCODE_RUNE_SERVICE_FILE = "service.json";
+        };
+        # The Zig build of libghostty-vt runs next to the Rust crates and takes
+        # longer than its 600 s limit on a loaded laptop.
+        postPatch = old.postPatch + ''
+          substituteInPlace crates/terminal/build.rs --replace-fail \
+            'ZIG_BUILD_TIMEOUT: Duration = Duration::from_secs(600)' \
+            'ZIG_BUILD_TIMEOUT: Duration = Duration::from_secs(3600)'
+        '';
       });
     in
     {

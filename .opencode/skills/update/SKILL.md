@@ -112,7 +112,9 @@ nix store prefetch-file --json --unpack '<url>' | jq -r .hash
 
 Hashes that depend on the build (hyprmoncfg's `vendorHash`, opencode's
 node_modules `hash`): set them to `lib.fakeHash`, build, and take the `got:`
-hash from the error. Build a single package without the whole system:
+hash from the error. opencode-desktop's Cargo git hashes fail the same way
+with upstream's stale ones; the `got:` hash goes into `desktopHashes.cargoGit`
+under the `<repo>#<rev>` key from `packages/desktop/Cargo.lock`. Build a single package without the whole system:
 
 ```sh
 nix build --no-link -L --impure --expr '
@@ -151,8 +153,10 @@ Upstream fixes can make these obsolete or break them; the build fails loudly
 for the `--replace-fail` and `assert` ones:
 
 - `modules/features/opencode.nix`: `inputs.nixpkgs.follows` (bun version),
-  the node_modules hash (upstream `nix/hashes.json` lags), `OPENCODE_CHANNEL`,
-  the `host.ts` patch, the desktop `buildPhase` rewrite.
+  the node_modules hash and the desktop's `cargoGit` hashes (upstream
+  `nix/hashes.json` lags; drop entries upstream has caught up with),
+  `OPENCODE_CHANNEL` / `OPENCODE_RUNE_SERVICE_FILE`, the `host.ts` patch, the
+  desktop's Zig build timeout.
 - `modules/features/secure-boot.nix`: own fwupd-efi signing
   (`docs/todo.md`, "lanzaboote fwupd integration").
 - `modules/features/helium-browser.nix`: wrapper flags and Vulkan path.
