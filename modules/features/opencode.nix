@@ -1,7 +1,7 @@
 { config, inputs, lib, ... }:
 {
   flake-file.inputs.opencode = {
-    url = lib.mkDefault "github:anomalyco/opencode/v2.6.6";
+    url = lib.mkDefault "github:anomalyco/opencode/v2.6.7";
     # The input's own nixpkgs has bun 1.4.2; opencode needs ^1.4.4, otherwise the
     # compiled CLI fails at start ("Export named 'extension' not found in
     # module 'ws'").
@@ -47,8 +47,8 @@
       desktopHashes = lib.recursiveUpdate
         (lib.importJSON "${inputs.opencode}/nix/hashes.json").desktop
         {
-          cargoGit."https://github.com/anomalyco/rune#be9106a4ece0e1b6c0dcfface706f5f8272f8732" =
-            "sha256-1910Zrc6xcPbNe8SadENjexA6NdXeo3gdGVJWoLD9oo=";
+          cargoGit."https://github.com/anomalyco/rune#591bc516d500b169855c176a50eab40f38c11dec" =
+            "sha256-uohehumJeJS1fUV3nCdQYwJjmxa/8ZgfVw/RaGyNfJ0=";
         };
 
       desktop = (upstream.opencode-desktop.override {
