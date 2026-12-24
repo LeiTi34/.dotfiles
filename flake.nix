@@ -14,6 +14,13 @@
       url = "github:anomalyco/darkline/v1.9.2";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    eacnix = {
+      url = "github:rehmano/eacnix/9776346916364aa835b5d660fcaa7b13015ff438";
+      inputs = {
+        lanzaboote.follows = "lanzaboote";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     flake-file.url = "github:denful/flake-file";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";

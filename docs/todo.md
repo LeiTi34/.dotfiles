@@ -184,6 +184,16 @@ needs them.
 for the manual LUKS enrollment (TPM2 + PIN), but that step isn't documented
 there yet.
 
+## Easy Anti-Cheat on TR
+
+- [ ] Do the setup in [eac.md](eac.md#setup-tr-msi-x399-sli-plus) at the
+  machine, then check that Fortnite gets into a match.
+- [ ] eacnix is a small community fork (the original is archived). If it
+  stops following Fedora's kernels, switch to another fork or project; if
+  NixOS gets a signed kernel that Epic trusts
+  ([nixpkgs#549372](https://github.com/NixOS/nixpkgs/issues/549372)), drop
+  the `eac` feature.
+
 ## Mesa 26.2 pin on TR
 
 Mesa 26.3.1's ACO (the RADV shader compiler) miscompiles a game's compute

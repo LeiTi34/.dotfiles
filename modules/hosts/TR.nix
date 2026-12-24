@@ -8,6 +8,8 @@
         profile-default
         profile-development
         profile-gaming
+        secure-boot
+        eac
         gnome
         bluetooth
         headsetcontrol

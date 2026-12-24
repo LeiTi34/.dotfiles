@@ -3,18 +3,17 @@
   configurations.nixos.TR.module = {
     networking.hostName = "TR";
 
-    boot.loader = {
-      systemd-boot.enable = true;
-      # The ESP is 1 GiB.
-      systemd-boot.configurationLimit = 10;
-      systemd-boot.memtest86.enable = true;
-      efi.canTouchEfiVariables = true;
+    boot = {
+      loader.efi.canTouchEfiVariables = true;
+      # Secure Boot via lanzaboote (feature secure-boot) replaces systemd-boot.
+      # The 1 GiB ESP also holds the EAC boot path (feature eac).
+      lanzaboote.configurationLimit = 6;
     };
 
-    # The fTPM is off in the BIOS (Security Device Support): with BIOS A.89
-    # tpm_crb can't claim it ("ACPI region does not cover the entire
-    # command/response buffer", -EBUSY), and systemd then waits 90 s for
-    # /dev/tpmrm0 on every boot.
+    # The TPM is a discrete module; the BIOS must select it (docs/eac.md), not
+    # the fTPM: with BIOS A.89 tpm_crb can't claim that one ("ACPI region does
+    # not cover the entire command/response buffer", -EBUSY), and systemd then
+    # waits 90 s for /dev/tpmrm0 on every boot.
 
     # AX210 Wi-Fi/Bluetooth firmware
     hardware.enableRedistributableFirmware = true;
