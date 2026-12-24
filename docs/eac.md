@@ -53,10 +53,13 @@ the AMD driver does that itself, and EAC accepts it.
 
 Menu names can differ between BIOS versions.
 
-1. BIOS, Trusted Computing: Security Device Support on, and the discrete TPM
-   selected, not the AMD fTPM (`modules/hosts/TR/configuration.nix` says
-   why). IOMMU on. Then `cat /sys/class/tpm/tpm0/tpm_version_major` prints
-   `2`.
+1. The TPM header (JTPM1) is LPC, 14-1 pin: it takes MSI's MS-4136 or a
+   module with the same pinout, not an SPI one. BIOS, Settings → Security →
+   Trusted Computing: Security Device Support "Enable", AMD fTPM switch
+   "OffBoard LPC TPM" (`modules/hosts/TR/configuration.nix` says why not the
+   fTPM), Device Select "Auto". "NO Security Device Found" there means the
+   board doesn't see the module. IOMMU on. Then
+   `cat /sys/class/tpm/tpm0/tpm_version_major` prints `2`.
 2. Create the Secure Boot keys, before the first rebuild with `secure-boot`:
    `sudo nix run nixpkgs#sbctl -- create-keys`. Back up `/var/lib/sbctl`
    (not into this repo).
