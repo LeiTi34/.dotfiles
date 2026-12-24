@@ -150,8 +150,24 @@
       ],
       "rightWidgets": [
         {
-          "id": "network_speed_monitor",
-          "enabled": true
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "net",
+              "vals": [
+                "down",
+                "up"
+              ],
+              "graph": false,
+              "on": true,
+              "compact": true
+            }
+          ],
+          "style": "icon",
+          "label": "icon",
+          "colorMode": "default"
         },
         {
           "id": "systemTray",
@@ -166,12 +182,30 @@
           "enabled": true
         },
         {
-          "id": "cpuUsage",
-          "enabled": true
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
-          "enabled": true
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "id": "notificationButton",
@@ -257,24 +291,53 @@
         "transparency": 0.8,
         "colorMode": "primary",
         "customColor": "#ffffff",
-        "showCpu": true,
-        "showCpuGraph": true,
-        "showCpuTemp": true,
-        "showGpuTemp": false,
-        "gpuPciId": "",
-        "showMemory": true,
-        "showMemoryGraph": true,
-        "showNetwork": true,
-        "showNetworkGraph": true,
-        "showDisk": true,
         "showTopProcesses": false,
         "topProcessCount": 3,
         "topProcessSortBy": "cpu",
-        "layoutMode": "auto",
         "graphInterval": 60,
         "displayPreferences": [
           "all"
-        ]
+        ],
+        "metrics": [
+          {
+            "device": "cpu",
+            "vals": [
+              "usage",
+              "temp"
+            ],
+            "graph": true,
+            "on": true
+          },
+          {
+            "device": "memory",
+            "vals": [
+              "used"
+            ],
+            "graph": true,
+            "on": true
+          },
+          {
+            "device": "net",
+            "vals": [
+              "down",
+              "up"
+            ],
+            "graph": true,
+            "on": true
+          },
+          {
+            "device": "disk",
+            "vals": [
+              "read",
+              "write",
+              "space"
+            ],
+            "graph": true,
+            "on": true
+          }
+        ],
+        "layout": "tiles",
+        "style": "icon"
       }
     }
   ],
@@ -293,7 +356,7 @@
       "trigger": "qrg"
     }
   },
-  "configVersion": 42,
+  "configVersion": 52,
   "radiusStrength": 38,
   "dockConfigs": [
     {
@@ -306,12 +369,14 @@
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
+      "middleClickAction": "close",
       "taskbarAlign": "center",
       "widgetExpansion": "popout",
       "iconSize": 40,
       "spacing": 4,
       "itemSpacing": 4,
       "margin": 0,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -319,10 +384,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -369,5 +436,7 @@
   ],
   "dmsWindowsFloatingSeeded": [
     "hyprland"
-  ]
+  ],
+  "motionDuration": 0,
+  "controlCenterColumns": 8
 }
