@@ -5,6 +5,7 @@
       steam
       lutris
       heroic
+      epic-games-launcher
       gamescope
       xpadneo
       prismlauncher
