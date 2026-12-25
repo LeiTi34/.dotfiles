@@ -196,6 +196,14 @@ the `nixpkgs-mesa` input. Once nixos-26.11 has a mesa with the fix, test
 the game with it, then delete the file and the input (`nix run
 '.#write-flake'`, `nix flake lock`).
 
+## devenv from the stable nixpkgs
+
+devenv bundles Nix 2.35, which doesn't compile against libgit2 2.0, and
+nixpkgs-unstable builds it with that (`git_status_list` was not declared, in
+`nix-fetchers`). `modules/features/dev-toolchains.nix` takes devenv from the
+system's nixpkgs instead. Once devenv builds in nixpkgs-unstable again, go
+back to `pkgs.devenv`.
+
 ## VA-API video encoding in Helium (LTNX-LeiAle1)
 
 With `AcceleratedVideoEncoder`, the camera stream Helium sends in Teams

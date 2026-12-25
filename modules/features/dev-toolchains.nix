@@ -1,8 +1,10 @@
-{ config, ... }:
+{ config, inputs, ... }:
 {
   flake.homeModules.dev-toolchains = { pkgs, ... }: {
     home.packages = with pkgs; [
-      devenv
+      # nixpkgs-unstable builds devenv's bundled Nix 2.35 against libgit2 2.0,
+      # which it doesn't support (docs/todo.md).
+      inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.devenv
       gnumake
       gcc
       go
