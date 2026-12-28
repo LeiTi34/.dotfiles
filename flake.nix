@@ -11,7 +11,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     darkline = {
-      url = "github:anomalyco/darkline/v1.5.10";
+      url = "github:anomalyco/darkline/v1.7.9";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     flake-file.url = "github:denful/flake-file";

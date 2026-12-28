@@ -62,16 +62,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798051053,
-        "narHash": "sha256-yxqZzHwpzl+9IiKVGEj9j2z5gjSsrxjmNRVaq4YlGjk=",
+        "lastModified": 1798434936,
+        "narHash": "sha256-xcnMB6gibyervjyz0dBECSpguDJQnB/4anhZnDvSjK8=",
         "owner": "anomalyco",
         "repo": "darkline",
-        "rev": "c463e18befa4d7a1504e782bdb6c6b8c6e3c435a",
+        "rev": "735171a1166b1afcaf605198f13c81bdb2358478",
         "type": "github"
       },
       "original": {
         "owner": "anomalyco",
-        "ref": "v1.5.10",
+        "ref": "v1.7.9",
         "repo": "darkline",
         "type": "github"
       }

@@ -1,7 +1,7 @@
 { config, inputs, lib, ... }:
 {
   flake-file.inputs.darkline = {
-    url = lib.mkDefault "github:anomalyco/darkline/v1.5.10";
+    url = lib.mkDefault "github:anomalyco/darkline/v1.7.9";
     inputs.nixpkgs.follows = "nixpkgs-unstable";
   };
 
