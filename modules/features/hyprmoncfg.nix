@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  version = "1.31.0";
+  version = "1.31.2";
 in
 {
   # nixpkgs lags behind upstream's releases. Adapted from upstream's packaging/nix/default.nix.in.
@@ -17,10 +17,10 @@ in
           owner = "crmne";
           repo = "hyprmoncfg";
           tag = "v${version}";
-          hash = "sha256-0eGd660eGV0iWoNUuxKFI7eCgXkxsGjsyjuAlTUq9DQ=";
+          hash = "sha256-sq12bMHmJGnZz5JSRVvsqrlksiN86EXhr1JK4qsbM+c=";
         };
 
-        vendorHash = "sha256-kI89KDn0R/ICFvf560+cA2v7eYPIjgiU5dn6HOQPXCg=";
+        vendorHash = "sha256-KE1dQBcO6nzmvy91RsDdxD5cSNrAOF3xxF1F46Kubfs=";
 
         subPackages = [
           "cmd/hyprmoncfg"
