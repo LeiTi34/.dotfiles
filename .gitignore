@@ -14,3 +14,6 @@ configs/opencode/.config/opencode/opencode.jsonc
 
 # monitor layout hyprmoncfg writes per machine (linked out of store)
 configs/hyprland/.config/hypr/hyprmoncfg-monitors.lua
+
+# settings backups DMS writes per config version
+configs/hyprland/.config/DankMaterialShell/settings.v*.json
