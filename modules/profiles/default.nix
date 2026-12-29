@@ -24,6 +24,7 @@
       pcmanfm
       zathura
       darkline
+      switchblade
       nextcloud
       rusty-teams
 
