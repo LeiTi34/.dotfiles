@@ -1,7 +1,7 @@
 { config, inputs, lib, ... }:
 {
   flake-file.inputs.opencode = {
-    url = lib.mkDefault "github:anomalyco/opencode/v2.6.7";
+    url = lib.mkDefault "github:anomalyco/opencode/v2.7.0";
     # The input's own nixpkgs has bun 1.4.2; opencode needs ^1.4.4, otherwise the
     # compiled CLI fails at start ("Export named 'extension' not found in
     # module 'ws'").
@@ -17,7 +17,7 @@
       # depends on the bun version, so it changes with nixpkgs-unstable.
       opencode = upstream.opencode.override {
         node_modules = upstream.opencode.node_modules.override {
-          hash = "sha256-sEpEq1jjM71fbwWG5+zAj7if8V97k7hrPAZiTOAGBcA=";
+          hash = "sha256-9CszY6RA5YdjsyziL94ul8xabGUEaS/1MNjHub4s2pQ=";
         };
       };
 
@@ -32,7 +32,7 @@
         # plugin entrypoints must still fall through to the next candidate.
         postPatch = (old.postPatch or "") + ''
           substituteInPlace packages/plugin/src/host.ts \
-            --replace-fail '!(error instanceof Error)' '(typeof error !== "object" || error === null)'
+            --replace-fail 'return error instanceof Error && "code" in error' 'return typeof error === "object" && error !== null && "code" in error'
         '';
         # Only `opencode`: drop upstream's opencode2 alias and its completions.
         postInstall = old.postInstall + ''
@@ -43,17 +43,8 @@
         '';
       });
 
-      # Same lag in nix/hashes.json for the desktop's Cargo git dependencies.
-      desktopHashes = lib.recursiveUpdate
-        (lib.importJSON "${inputs.opencode}/nix/hashes.json").desktop
-        {
-          cargoGit."https://github.com/anomalyco/rune#591bc516d500b169855c176a50eab40f38c11dec" =
-            "sha256-uohehumJeJS1fUV3nCdQYwJjmxa/8ZgfVw/RaGyNfJ0=";
-        };
-
       desktop = (upstream.opencode-desktop.override {
         opencode = cli;
-        inherit desktopHashes;
       }).overrideAttrs (old: {
         # Find the service where the CLI above registers it; upstream's nix build
         # points the app at service-prod.json.
@@ -66,7 +57,16 @@
           substituteInPlace crates/terminal/build.rs --replace-fail \
             'ZIG_BUILD_TIMEOUT: Duration = Duration::from_secs(600)' \
             'ZIG_BUILD_TIMEOUT: Duration = Duration::from_secs(3600)'
+          # Cargo 1.100 nests OUT_DIR one level deeper (build/<crate>/<hash>/out);
+          # the locales have to land in target/<triple>/release/i18n.
+          substituteInPlace crates/opencode-i18n/build.rs --replace-fail \
+            'out.ancestors().nth(3)' 'out.ancestors().nth(4)'
         '';
+        # nixpkgs' cargo hook demands a system AWS-LC, which upstream doesn't pass
+        # in; build the vendored one.
+        preBuild = ''
+          unset AWS_LC_SYS_USE_SYSTEM
+        '' + old.preBuild;
       });
     in
     {

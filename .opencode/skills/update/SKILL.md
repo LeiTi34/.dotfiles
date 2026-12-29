@@ -120,8 +120,9 @@ nix store prefetch-file --json --unpack '<url>' | jq -r .hash
 Hashes that depend on the build (hyprmoncfg's `vendorHash`, opencode's
 node_modules `hash`): set them to `lib.fakeHash`, build, and take the `got:`
 hash from the error. opencode-desktop's Cargo git hashes fail the same way
-with upstream's stale ones; the `got:` hash goes into `desktopHashes.cargoGit`
-under the `<repo>#<rev>` key from `packages/desktop/Cargo.lock`. Build a single package without the whole system:
+if upstream's `nix/hashes.json` is stale; then override `desktopHashes` of
+`opencode-desktop` with that file's `desktop` set and the `got:` hash in
+`cargoGit`, under the `<repo>#<rev>` key from `packages/desktop/Cargo.lock`. Build a single package without the whole system:
 
 ```sh
 nix build --no-link -L --impure --expr '
@@ -160,10 +161,10 @@ Upstream fixes can make these obsolete or break them; the build fails loudly
 for the `--replace-fail` and `assert` ones:
 
 - `modules/features/opencode.nix`: `inputs.nixpkgs.follows` (bun version),
-  the node_modules hash and the desktop's `cargoGit` hashes (upstream
-  `nix/hashes.json` lags; drop entries upstream has caught up with),
+  the node_modules hash (upstream `nix/hashes.json` can lag),
   `OPENCODE_CHANNEL` / `OPENCODE_RUNE_SERVICE_FILE`, the `host.ts` patch, the
-  desktop's Zig build timeout.
+  desktop's Zig build timeout, `AWS_LC_SYS_USE_SYSTEM` and the i18n path
+  (depends on the cargo version).
 - `modules/features/secure-boot.nix`: own fwupd-efi signing
   (`docs/todo.md`, "lanzaboote fwupd integration").
 - `modules/features/helium-browser.nix`: wrapper flags and Vulkan path.
