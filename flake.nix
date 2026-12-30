@@ -10,10 +10,6 @@
       url = "github:AvengeMedia/DankMaterialShell/stable";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    darkline = {
-      url = "github:anomalyco/darkline/v1.9.2";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     eacnix = {
       url = "github:rehmano/eacnix/9776346916364aa835b5d660fcaa7b13015ff438";
       inputs = {

@@ -1,6 +1,6 @@
 ---
 name: update
-description: Update the ~/.dotfiles NixOS flake and everything pinned in it. Covers flake inputs (`nix flake update`), inputs pinned to a release tag (opencode, lanzaboote), packages with a hand-pinned version and hash (azd, browse, hyprmoncfg, phosphor-icons, opencode's node_modules), packages taken from nixpkgs-unstable, the nixos-YY.MM release bump and the nvim plugin lockfile. Use whenever the user asks to update, upgrade or bump something in this repo, refresh flake.lock, or check for new releases.
+description: Update the ~/.dotfiles NixOS flake and everything pinned in it. Covers flake inputs (`nix flake update`), inputs pinned to a release tag (opencode, lanzaboote), packages with a hand-pinned version and hash (azd, browse, darkline, hyprmoncfg, phosphor-icons, opencode's node_modules), packages taken from nixpkgs-unstable, the nixos-YY.MM release bump and the nvim plugin lockfile. Use whenever the user asks to update, upgrade or bump something in this repo, refresh flake.lock, or check for new releases.
 ---
 
 # Updating the dotfiles
@@ -28,7 +28,6 @@ in `modules/flake-file.nix`. `flake.nix` is generated from them.
 | `smartbulb` | default branch, private SSH repo | `modules/features/smart-bulb.nix` |
 | `lanzaboote` | **release tag** | `modules/features/secure-boot.nix` |
 | `opencode` | **release tag** | `modules/features/opencode.nix` |
-| `darkline` | **release tag** | `modules/features/darkline.nix` |
 | `eacnix` | **commit** | `modules/features/eac.nix` |
 
 Branch inputs:
@@ -52,9 +51,7 @@ Tag inputs aren't moved by `nix flake update`. To bump one:
 1. Check releases and read the notes:
    `gh release list -R anomalyco/opencode --exclude-pre-releases -L 5`
    (stay on `v2.*`; `cli-rs-*` tags are a different product),
-   `gh release list -R nix-community/lanzaboote -L 3`,
-   `gh release list -R anomalyco/darkline --exclude-pre-releases -L 3`
-   (`ios-beta-*` tags are the iOS app).
+   `gh release list -R nix-community/lanzaboote -L 3`.
 2. Change the tag in the feature's `url`.
 3. `nix run '.#write-flake'`, then `nix flake update <input>`.
 4. opencode: also refresh the node_modules hash (section 2).
@@ -99,6 +96,7 @@ A separate change, `chore(flake): move the system nixpkgs to nixos-YY.MM`:
 | browse | `modules/features/browse.nix` | development profile | npm `@opencode/browse-linux-x64` (`fetchurl`) |
 | baku | `modules/features/baku.nix` | development profile | GitHub release tarball (`fetchurl`) |
 | switchblade | `modules/features/switchblade.nix` | default profile | GitHub release `.deb` (`fetchurl`) |
+| darkline | `modules/features/darkline.nix` | default profile | GitHub release tarball (`fetchurl`); compare the libraries with upstream's `packaging/nix/package.nix` |
 | hyprmoncfg | `modules/features/hyprmoncfg.nix` | LTNX-LeiAle1 | GitHub tag (`fetchFromGitHub` + `vendorHash`) |
 | phosphor-icons | `modules/features/fonts-extra.nix` | LTNX-LeiAle1 | npm `@phosphor-icons/web` (`fetchzip`, version in two places) |
 | opencode node_modules | `modules/features/opencode.nix` | development profile | `hash` in the `node_modules` override |
@@ -110,6 +108,7 @@ gh release list -R Azure/azure-dev --exclude-pre-releases -L 30 | grep -m1 azure
 curl -s https://registry.npmjs.org/@opencode/browse-linux-x64/latest | jq -r .version
 gh release list -R anomalyco/baku --exclude-pre-releases -L 1
 gh release list -R anomalyco/switchblade --exclude-pre-releases -L 1
+gh release list -R anomalyco/darkline --exclude-pre-releases -L 3   # ios-beta-* tags are the iOS app
 gh release list -R crmne/hyprmoncfg -L 1
 curl -s https://registry.npmjs.org/@phosphor-icons/web/latest | jq -r .version
 ```
