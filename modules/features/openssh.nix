@@ -13,12 +13,12 @@ let
 in
 {
   flake.homeModules.openssh = { pkgs, ... }: {
-    programs.ssh.matchBlocks = lib.mapAttrs (host: key: {
+    programs.ssh.settings = lib.mapAttrs (host: key: {
       # Host patterns match the name as typed.
-      host = "${host} ${lib.toLower host} ${aliases.${host}}";
-      hostname = host;
-      identityFile = "${pkgs.writeText "${host}.pub" key}";
-      identitiesOnly = true;
+      header = "Host ${host} ${lib.toLower host} ${aliases.${host}}";
+      HostName = host;
+      IdentityFile = "${pkgs.writeText "${host}.pub" key}";
+      IdentitiesOnly = true;
     }) hostKeys;
   };
 
