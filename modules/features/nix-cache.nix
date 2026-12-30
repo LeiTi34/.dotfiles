@@ -4,6 +4,7 @@ let
   # host is only used as a cache once its key is here: docs/nix-cache.md.
   hostKeys = {
     LTNX-LeiAle1 = "LTNX-LeiAle1-1:96IdNdTHezQBIKxbv6vuc/CScTiN/H7eA+jjfmIyLYA=";
+    PCNX-LeiAle1 = "PCNX-LeiAle1-1:He8iNClfa3R+08tcOMQ6gTiDwbLu2L4VP4kSv/WdE7s=";
     TR = "TR-1:bOMb0RcBXpe0tkmSNt8dcW84ONLSRAoqdo23RBeM/jA=";
   };
 

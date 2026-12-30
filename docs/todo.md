@@ -36,13 +36,6 @@ The `netbird` feature and OpenCode's `9router` provider are in place
   handshake; NetBird's start with ICE/STUN, and its relay runs on 443.
 - Hosts: [ ] LTNX-LeiAle1, [ ] PCNX-LeiAle1, [ ] TR, [ ] X1C6 (Arch)
 
-## Hosts as binary caches
-
-Each host is used by the others once its public key is in the config
-([nix-cache.md](nix-cache.md#add-a-host)):
-
-- Hosts: [x] LTNX-LeiAle1, [ ] PCNX-LeiAle1, [x] TR
-
 ## Fortinet VPN as a private connection
 
 NetworkManager-openconnect (1.2.10) doesn't declare
