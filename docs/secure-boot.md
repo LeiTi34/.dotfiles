@@ -2,7 +2,9 @@
 
 Feature `secure-boot` (`modules/features/secure-boot.nix`): lanzaboote
 replaces systemd-boot and signs the boot files with sbctl keys in
-`/var/lib/sbctl`. Used by LTNX-LeiAle1.
+`/var/lib/sbctl`. Used by LTNX-LeiAle1 and TR; each has its own keys. TR's
+firmware setup is in [eac.md](eac.md#setup-tr-msi-x399-sli-plus), the steps
+below are LTNX-LeiAle1's.
 
 ## Keys
 

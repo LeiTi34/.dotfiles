@@ -29,6 +29,7 @@ in `modules/flake-file.nix`. `flake.nix` is generated from them.
 | `lanzaboote` | **release tag** | `modules/features/secure-boot.nix` |
 | `opencode` | **release tag** | `modules/features/opencode.nix` |
 | `ncro` | **release tag** | `modules/features/nix-cache.nix` |
+| `eacnix` | **commit** | `modules/features/eac.nix` |
 
 Branch inputs:
 
@@ -58,6 +59,11 @@ Tag inputs aren't moved by `nix flake update`. To bump one:
 4. opencode: also refresh the node_modules hash (section 2).
 5. Commit feature, `flake.nix` and `flake.lock` together:
    `chore(opencode): update to v2.4.6`.
+
+`eacnix` provides the kernel, shim and GRUB of TR's EAC boot (`docs/eac.md`),
+so it is pinned to a commit: read the diff before bumping it
+(`https://github.com/rehmano/eacnix/compare/<old>...<new>`; downloads only
+from Fedora and Epic), change the rev in the `url`, then steps 3 and 5.
 
 ### Holding an input back
 
