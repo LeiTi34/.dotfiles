@@ -76,30 +76,6 @@
         "type": "github"
       }
     },
-    "eacnix": {
-      "inputs": {
-        "lanzaboote": [
-          "lanzaboote"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796562974,
-        "narHash": "sha256-7hsNUow9m1vBCUbu3Xqj+S8OX8M8FPImHvMz8G50R5I=",
-        "owner": "rehmano",
-        "repo": "eacnix",
-        "rev": "9776346916364aa835b5d660fcaa7b13015ff438",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rehmano",
-        "repo": "eacnix",
-        "rev": "9776346916364aa835b5d660fcaa7b13015ff438",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -401,7 +377,6 @@
     "root": {
       "inputs": {
         "dank-material-shell": "dank-material-shell",
-        "eacnix": "eacnix",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
         "helium-browser": "helium-browser",

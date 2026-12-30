@@ -9,7 +9,7 @@ separate repo (`gitops`). Public remote: `https://github.com/LeiTi34/.dotfiles`
 |---|---|---|
 | LTNX-LeiAle1 | HP EliteBook laptop | Secure Boot, TPM2 + PIN unlock, hibernation |
 | PCNX-LeiAle1 | desktop, NVIDIA | |
-| TR | desktop, Threadripper, AMD GPU | GNOME with GDM, gaming, Secure Boot, second boot entry for Easy Anti-Cheat |
+| TR | desktop, Threadripper, AMD GPU | GNOME with GDM, gaming |
 
 ## Layout
 
@@ -54,7 +54,6 @@ docs/                   # documentation
 | Doc | Contents |
 |---|---|
 | [docs/secure-boot.md](docs/secure-boot.md) | Secure Boot with lanzaboote and sbctl, fwupd under Secure Boot |
-| [docs/eac.md](docs/eac.md) | Easy Anti-Cheat (Fortnite): the EAC boot entry, its setup and limits |
 | [docs/power.md](docs/power.md) | laptop sleep policy: lid, dock, low battery, hibernate |
 | [docs/netbird.md](docs/netbird.md) | NetBird client: login, home LAN and DNS, AI gateway key |
 | [docs/vpn.md](docs/vpn.md) | NetworkManager VPN plugins: OpenVPN, Fortinet SSL-VPN, IPsec |
