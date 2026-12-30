@@ -28,10 +28,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     import-tree.url = "github:denful/import-tree";
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
     ncro = {
       url = "github:manic-systems/ncro/v2.5.0";
       inputs.nixpkgs.follows = "nixpkgs";

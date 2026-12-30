@@ -1,9 +1,7 @@
 { inputs, lib, ... }:
 {
-  flake-file.inputs.lanzaboote = {
-    url = lib.mkDefault "github:nix-community/lanzaboote/v1.2.0";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
+  # Keeps its own nixpkgs: only that build is in nix-community.cachix.org.
+  flake-file.inputs.lanzaboote.url = lib.mkDefault "github:nix-community/lanzaboote/v1.2.0";
 
   # Keys are created/enrolled with sbctl and live in /var/lib/sbctl (not in
   # this repo); see docs/secure-boot.md.
