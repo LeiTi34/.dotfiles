@@ -9,6 +9,7 @@
       fnm
       opentofu
       netbird
+      nix-cache
       jq
       forgejo-cli
 

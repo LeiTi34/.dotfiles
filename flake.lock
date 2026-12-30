@@ -283,6 +283,27 @@
         "url": "https://github.com/livekit/rust-sdks/releases/download/webrtc-89d790b/webrtc-linux-x64-release.zip"
       }
     },
+    "ncro": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798156952,
+        "narHash": "sha256-W0ktFQ/i5jd38kFHSy1Q2BlSSnXmc3tKWtcn4OewK/U=",
+        "owner": "manic-systems",
+        "repo": "ncro",
+        "rev": "24ff8434280bcc430eea8f18437e9952e74e2d7e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "ref": "v2.5.0",
+        "repo": "ncro",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798433153,
@@ -384,6 +405,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "lanzaboote": "lanzaboote",
+        "ncro": "ncro",
         "nixpkgs": "nixpkgs",
         "nixpkgs-mesa": "nixpkgs-mesa",
         "nixpkgs-unstable": "nixpkgs-unstable",

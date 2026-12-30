@@ -32,6 +32,10 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ncro = {
+      url = "github:manic-systems/ncro/v2.5.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-mesa.url = "github:NixOS/nixpkgs/275fb5a7b1901b729b313b41a619eb39d821ee38";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";

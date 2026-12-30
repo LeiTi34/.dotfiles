@@ -56,6 +56,7 @@ docs/                   # documentation
 | [docs/secure-boot.md](docs/secure-boot.md) | Secure Boot with lanzaboote and sbctl, fwupd under Secure Boot |
 | [docs/power.md](docs/power.md) | laptop sleep policy: lid, dock, low battery, hibernate |
 | [docs/netbird.md](docs/netbird.md) | NetBird client: login, home LAN and DNS, AI gateway key |
+| [docs/nix-cache.md](docs/nix-cache.md) | binary caches: ncro, the hosts as caches for each other |
 | [docs/vpn.md](docs/vpn.md) | NetworkManager VPN plugins: OpenVPN, Fortinet SSL-VPN, IPsec |
 | [docs/ssh.md](docs/ssh.md) | SSH between the hosts: per-host keys in the vault |
 | [docs/opencode.md](docs/opencode.md) | OpenCode: private providers and their API keys |
