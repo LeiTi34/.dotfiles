@@ -41,7 +41,7 @@ The `netbird` feature and OpenCode's `9router` provider are in place
 Each host is used by the others once its public key is in the config
 ([nix-cache.md](nix-cache.md#add-a-host)):
 
-- Hosts: [ ] LTNX-LeiAle1, [ ] PCNX-LeiAle1, [x] TR
+- Hosts: [x] LTNX-LeiAle1, [ ] PCNX-LeiAle1, [x] TR
 
 ## Fortinet VPN as a private connection
 

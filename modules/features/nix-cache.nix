@@ -3,6 +3,7 @@ let
   # Public halves of the hosts' signing keys (/var/lib/nix-cache/key.pub). A
   # host is only used as a cache once its key is here: docs/nix-cache.md.
   hostKeys = {
+    LTNX-LeiAle1 = "LTNX-LeiAle1-1:96IdNdTHezQBIKxbv6vuc/CScTiN/H7eA+jjfmIyLYA=";
     TR = "TR-1:bOMb0RcBXpe0tkmSNt8dcW84ONLSRAoqdo23RBeM/jA=";
   };
 
