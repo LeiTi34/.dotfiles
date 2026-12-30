@@ -237,6 +237,7 @@ hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "c", hl.dsp.window.close())
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "q", hl.dsp.exit())
 hl.bind(mainMod .. " + " .. "t", hl.dsp.window.float())
 hl.bind(mainMod .. " + " .. "p", hl.dsp.exec_cmd("bemenu-run"))
+hl.bind(mainMod .. " + " .. "space", hl.dsp.exec_cmd("switchblade --toggle"))
 hl.bind(mainMod .. " + " .. "return", hl.dsp.exec_cmd("alacritty"))
 -- Zen only registers its Little Zen shortcut (Alt+L) system-wide on macOS/Windows
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. "p", hl.dsp.send_shortcut({ mods = "ALT", key = "l", window = "class:^(zen-beta)$" }))
