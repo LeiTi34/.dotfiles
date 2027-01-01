@@ -160,6 +160,25 @@ vim.lsp.config('sqlls', {
     }
 })
 
+vim.lsp.config('blood', {
+    on_attach = on_attach,
+    capabilities = capabilities,
+    cmd = { 'blood', 'lsp' },
+    filetypes = { 'blood' },
+    root_dir = function(bufnr, on_dir)
+        local name = vim.api.nvim_buf_get_name(bufnr)
+        -- workspace.blood first, so workspace members attach at the workspace root
+        local root = vim.fs.root(name, 'workspace.blood')
+            or vim.fs.root(name, 'package.blood')
+            or vim.fs.root(name, '.git')
+        if root then on_dir(root) end
+    end,
+})
+-- Not in Mason; the binary comes from modules/features/blood.nix
+if vim.fn.executable('blood') == 1 then
+    vim.lsp.enable('blood')
+end
+
 require('mason-lspconfig').setup({
     -- ts_ls (typescript-language-server) is still installed in Mason;
     -- exclude it so it doesn't attach alongside vtsls

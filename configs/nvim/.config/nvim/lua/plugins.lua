@@ -186,6 +186,16 @@ return require('lazy').setup({
         branch = 'main',
     },
 
+    -- Blood (filetype, indentation and queries are in a subfolder of the compiler repo)
+    {
+        'anomalyco/blood',
+        lazy = false,
+        config = function(plugin)
+            vim.opt.rtp:append(plugin.dir .. '/editors/nvim')
+            vim.cmd('runtime! ftdetect/blood.lua')
+        end,
+    },
+
     {
          'sindrets/diffview.nvim',
          dependencies = 'nvim-lua/plenary.nvim'
