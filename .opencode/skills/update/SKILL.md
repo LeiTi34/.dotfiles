@@ -1,6 +1,6 @@
 ---
 name: update
-description: Update the ~/.dotfiles NixOS flake and everything pinned in it. Covers flake inputs (`nix flake update`), inputs pinned to a release tag (opencode, lanzaboote), packages with a hand-pinned version and hash (azd, browse, darkline, hyprmoncfg, phosphor-icons, opencode's node_modules), packages taken from nixpkgs-unstable, the nixos-YY.MM release bump and the nvim plugin lockfile. Use whenever the user asks to update, upgrade or bump something in this repo, refresh flake.lock, or check for new releases.
+description: Update the ~/.dotfiles NixOS flake and everything pinned in it. Covers flake inputs (`nix flake update`), inputs pinned to a release tag (opencode, lanzaboote), packages with a hand-pinned version and hash (azd, blood, browse, darkline, hyprmoncfg, phosphor-icons, opencode's node_modules), packages taken from nixpkgs-unstable, the nixos-YY.MM release bump and the nvim plugin lockfile. Use whenever the user asks to update, upgrade or bump something in this repo, refresh flake.lock, or check for new releases.
 ---
 
 # Updating the dotfiles
@@ -91,6 +91,7 @@ A separate change, `chore(flake): move the system nixpkgs to nixos-YY.MM`:
 | azd | `modules/features/azd.nix` | LTNX-LeiAle1 | GitHub release binary (`fetchurl`) |
 | browse | `modules/features/browse.nix` | development profile | npm `@opencode/browse-linux-x64` (`fetchurl`) |
 | baku | `modules/features/baku.nix` | development profile | GitHub release tarball (`fetchurl`) |
+| blood | `modules/features/blood.nix` | development profile | GitHub release tarball (`fetchurl`) |
 | switchblade | `modules/features/switchblade.nix` | default profile | GitHub release `.deb` (`fetchurl`) |
 | darkline | `modules/features/darkline.nix` | default profile | GitHub release tarball (`fetchurl`); compare the libraries with upstream's `packaging/nix/package.nix` |
 | hyprmoncfg | `modules/features/hyprmoncfg.nix` | LTNX-LeiAle1 | GitHub tag (`fetchFromGitHub` + `vendorHash`) |
@@ -103,6 +104,7 @@ Latest versions:
 gh release list -R Azure/azure-dev --exclude-pre-releases -L 30 | grep -m1 azure-dev-cli_
 curl -s https://registry.npmjs.org/@opencode/browse-linux-x64/latest | jq -r .version
 gh release list -R anomalyco/baku --exclude-pre-releases -L 1
+gh release list -R anomalyco/blood --exclude-pre-releases -L 1
 gh release list -R anomalyco/switchblade --exclude-pre-releases -L 1
 gh release list -R anomalyco/darkline --exclude-pre-releases -L 3   # ios-beta-* tags are the iOS app
 gh release list -R crmne/hyprmoncfg -L 1

@@ -5,6 +5,7 @@
       neovim
       zed
       dev-toolchains
+      blood
       direnv
       fnm
       opentofu
